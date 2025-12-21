@@ -5,7 +5,6 @@ data class Everything(
     val articles: List<ArticlesItem?>? = null,
     val status: String? = null,
 ) {
-
     data class ArticlesItem(
         val publishedAt: String? = null,
         val author: Any? = null,

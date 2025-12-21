@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.jetbrains.kotlin.serialization)
 }
 
 android {
@@ -58,6 +59,18 @@ dependencies {
 
     // Koin
     implementation(libs.bundles.koin.libs)
+
+    // Paging
+    implementation(libs.bundles.paging.libs)
+
+    // Navigation 3
+    implementation(libs.bundles.navigation3.libs)
+
+    // Navigation 3 add on
+    implementation(libs.bundles.navigation3.add.on.libs)
+
+    // Coil
+    implementation(libs.bundles.coil.libs)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
