@@ -1,10 +1,10 @@
 package com.mobbelldev.mandirinews.di
 
-import com.mobbelldev.mandirinews.domain.usecase.GetEverythingUseCase
-import com.mobbelldev.mandirinews.domain.usecase.GetTopHeadlinesUseCase
+import com.mobbelldev.mandirinews.domain.usecase.GetEverythingPagingUseCase
+import com.mobbelldev.mandirinews.domain.usecase.GetTopHeadlinesPagingUseCase
 import org.koin.dsl.module
 
 val domainModule = module {
-    factory { GetTopHeadlinesUseCase(repository = get()) }
-    factory { GetEverythingUseCase(repository = get()) }
+    factory { GetTopHeadlinesPagingUseCase(repository = get()) }
+    factory { GetEverythingPagingUseCase(repository = get()) }
 }

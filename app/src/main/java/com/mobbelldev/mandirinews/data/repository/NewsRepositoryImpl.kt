@@ -1,41 +1,51 @@
 package com.mobbelldev.mandirinews.data.repository
 
-import com.mobbelldev.mandirinews.data.mapper.toDomain
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
 import com.mobbelldev.mandirinews.data.network.NewsApi
+import com.mobbelldev.mandirinews.data.paging.EverythingPagingSource
+import com.mobbelldev.mandirinews.data.paging.TopHeadlinePagingSource
 import com.mobbelldev.mandirinews.domain.model.Everything
 import com.mobbelldev.mandirinews.domain.model.TopHeadline
 import com.mobbelldev.mandirinews.domain.repository.NewsRepository
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOn
 
 class NewsRepositoryImpl(private val newsApi: NewsApi) : NewsRepository {
-    override fun getTopHeadlines(
+    override fun getTopHeadlinesPaging(
         country: String,
         category: String,
-    ): Flow<TopHeadline> {
-        return flow {
-            val response = newsApi.getTopHeadlines(
-                country = country,
-                category = category,
-            )
-            if (response.isSuccessful) {
-                response.body()?.toDomain()?.let {
-                    emit(value = it)
-                }
+    ): Flow<PagingData<TopHeadline.ArticlesItem>> {
+        return Pager(
+            config = PagingConfig(
+                pageSize = 5,
+                initialLoadSize = 5,
+                enablePlaceholders = false
+            ),
+            pagingSourceFactory = {
+                TopHeadlinePagingSource(
+                    newsApi = newsApi,
+                    country = country,
+                    category = category
+                )
             }
-        }.flowOn(context = Dispatchers.IO)
+        ).flow
     }
 
-    override fun getEverything(query: String): Flow<Everything> {
-        return flow {
-            val response = newsApi.getEverything(q = query)
-            if (response.isSuccessful) {
-                response.body()?.toDomain()?.let {
-                    emit(value = it)
-                }
+
+    override fun getEverythingPaging(query: String): Flow<PagingData<Everything.ArticlesItem>> {
+        return Pager(
+            config = PagingConfig(
+                pageSize = 5,
+                initialLoadSize = 5,
+                enablePlaceholders = false
+            ),
+            pagingSourceFactory = {
+                EverythingPagingSource(
+                    newsApi = newsApi,
+                    query = query
+                )
             }
-        }.flowOn(context = Dispatchers.IO)
+        ).flow
     }
 }

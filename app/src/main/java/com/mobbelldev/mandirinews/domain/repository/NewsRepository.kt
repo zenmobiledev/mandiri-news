@@ -1,14 +1,15 @@
 package com.mobbelldev.mandirinews.domain.repository
 
+import androidx.paging.PagingData
 import com.mobbelldev.mandirinews.domain.model.Everything
 import com.mobbelldev.mandirinews.domain.model.TopHeadline
 import kotlinx.coroutines.flow.Flow
 
 interface NewsRepository {
-    fun getTopHeadlines(
+    fun getTopHeadlinesPaging(
         country: String,
         category: String,
-    ): Flow<TopHeadline>
+    ): Flow<PagingData<TopHeadline.ArticlesItem>>
 
-    fun getEverything(query: String): Flow<Everything>
+    fun getEverythingPaging(query: String): Flow<PagingData<Everything.ArticlesItem>>
 }

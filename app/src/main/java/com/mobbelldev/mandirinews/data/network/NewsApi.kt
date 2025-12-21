@@ -9,12 +9,16 @@ interface NewsApi {
     suspend fun getTopHeadlines(
         @Query(value = "country") country: String,
         @Query(value = "category") category: String,
+        @Query(value = "page") page: Int,
+        @Query(value = "pageSize") pageSize: Int,
         @Query(value = "apiKey") apiKey: String = API_KEY,
     ): Response<TopHeadlineResponse>
 
     @GET(value = "everything")
     suspend fun getEverything(
         @Query(value = "q") q: String,
+        @Query(value = "page") page: Int,
+        @Query(value = "pageSize") pageSize: Int,
         @Query(value = "apiKey") apiKey: String = API_KEY,
     ): Response<EverythingResponse>
 
