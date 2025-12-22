@@ -19,15 +19,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val viewModel: MainViewModel by viewModel()
-
         setContent {
             MandiriNewsTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    LaunchedEffect(Unit) {
-                        viewModel
-                    }
-
                     NavigationRoot(modifier = Modifier.padding(paddingValues = innerPadding))
                 }
             }
