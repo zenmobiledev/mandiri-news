@@ -1,15 +1,11 @@
 package com.mobbelldev.mandirinews.ui.screen.main.content
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
@@ -36,34 +32,28 @@ fun MainScreenContent(
         }
         item {
             // SETUP PAGING TOP HEADLINE NEWS
-            when (topHeadlinesPaging.loadState.refresh) {
-                is LoadState.Loading -> {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(120.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator()
+            LazyRow {
+                items(topHeadlinesPaging.itemCount) { index ->
+                    val item = topHeadlinesPaging[index]
+                    item?.source?.let {
+                        TopHeadlineCard(
+                            topHeadlineArticleItem = item,
+                            topHeadlineSource = it
+                        )
                     }
                 }
 
-                is LoadState.Error -> Text(
-                    text = "Failed to load top headlines",
-                    modifier = Modifier.padding(16.dp)
-                )
+                item {
+                    when {
+                        topHeadlinesPaging.loadState.refresh is LoadState.Loading -> CircularProgressIndicator()
 
-                else -> {
-                    LazyRow {
-                        items(topHeadlinesPaging.itemCount) { index ->
-                            val item = topHeadlinesPaging[index]
-                            item?.source?.let {
-                                TopHeadlineCard(
-                                    topHeadlineArticleItem = item,
-                                    topHeadlineSource = it
-                                )
-                            }
-                        }
+                        topHeadlinesPaging.loadState.append is LoadState.Loading -> CircularProgressIndicator()
+
+                        topHeadlinesPaging.loadState.append is LoadState.NotLoading &&
+                                topHeadlinesPaging.loadState.append.endOfPaginationReached &&
+                                topHeadlinesPaging.itemCount > 0 -> Text(text = "No more headlines")
+
+                        topHeadlinesPaging.loadState.append is LoadState.Error -> Text(text = "Failed to load more")
                     }
                 }
             }
@@ -96,7 +86,7 @@ fun MainScreenContent(
                         everythingPaging.loadState.append.endOfPaginationReached &&
                         everythingPaging.itemCount > 0 -> Text(text = "You’ve reached the end of the list.")
 
-                everythingPaging.loadState.append is LoadState.Error -> Text(text = "Error loading more data")
+                everythingPaging.loadState.append is LoadState.Error -> Text(text = "Failed to load more")
             }
         }
     }
